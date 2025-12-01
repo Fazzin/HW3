@@ -9,7 +9,7 @@
 #include "problem.h"
 
 static bool isValidTest(
-    const std::vector<Problem>& test,
+    const std::vector<BankProblem>& test,
     const std::set<std::string>& topics,
     const TestConstraints& c
 ) {
@@ -20,7 +20,7 @@ static bool isValidTest(
         topicCounts[topic] = 0;
     }
 
-    for (const Problem& p : test) {
+    for (const BankProblem& p : test) {
         totalDifficulty += p.getDifficulty();
         topicCounts[p.getTopic()]++;
     }
@@ -38,16 +38,16 @@ static bool isValidTest(
     return true;
 }
 
-std::vector<Problem> TestProblems(
-    const std::vector<Problem>& bankIn,
+std::vector<BankProblem> TestProblems(
+    const std::vector<BankProblem>& bankIn,
     const TestConstraints& c
 ) {
     std::set<std::string> topics;
-    for (const Problem& p : bankIn) {
+    for (const BankProblem& p : bankIn) {
         topics.insert(p.getTopic());
     }
 
-    std::vector<Problem> bank = bankIn;
+    std::vector<BankProblem> bank = bankIn;
     std::random_device rd;
     std::mt19937 gen(rd());
 
@@ -56,7 +56,7 @@ std::vector<Problem> TestProblems(
         if (static_cast<int>(bank.size()) < c.numProblems) {
             return bank;
         }
-        std::vector<Problem> test(bank.begin(), bank.begin() + c.numProblems);
+        std::vector<BankProblem> test(bank.begin(), bank.begin() + c.numProblems);
         if (isValidTest(test, topics, c)) {
             return test;
         }

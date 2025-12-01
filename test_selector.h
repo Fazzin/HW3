@@ -5,8 +5,8 @@
 #include "problem.h"
 #include "test_constraints.h"
 
-std::vector<Problem> TestProblems(
-    const std::vector<Problem>& bank,
+std::vector<BankProblem> TestProblems(
+    const std::vector<BankProblem>& bank,
     const TestConstraints& constraints
 );
 

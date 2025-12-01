@@ -35,7 +35,7 @@ std::string CONTENT_HEADER = "simple_content_header.tex";
 // ****************************************************************************
 int main() {
     // Read in problem list and convert to Problem objects
-    std::vector<Problem> bank = Problem::problemList(BANK);
+    std::vector<BankProblem> bank = BankProblem::problemList(BANK);
 
     TestConstraints constraints{
         NUM_PROBLEMS,
@@ -46,7 +46,7 @@ int main() {
     };
 
     // Generate the test problems
-    std::vector<Problem> test = testProblems(bank, constraints);
+    std::vector<BankProblem> test = TestProblems(bank, constraints);
 
     // Open the file to write the test to
     std::ofstream outputFile(FILENAME); 
@@ -61,7 +61,7 @@ int main() {
     outputFile << "\\input{" << CONTENT_HEADER << "}\n";
 
     // Write the problems to the file
-    for (Problem problem : test) {
+    for (const BankProblem& problem : test) {
         outputFile << "\\item " << problem.getQuestion() << "\n";
     }
 

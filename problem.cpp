@@ -19,12 +19,12 @@ std::vector<std::string> split(std::string s, std::string del) {
 std::string FORMAT = "^([\\s\\S]*)\\\\answer\\{([\\s\\S]*)\\}[\\s\\S]*\\\\topic\\{(.*)\\}[\\s\\S]*\\\\difficulty\\{(.*)\\}";
 std::regex re(FORMAT);
 
-std::string BankProblem::getQuestion() {return question;}
-std::string BankProblem::getAnswer() {return answer;}
-std::string BankProblem::getTopic() {return topic;}
-int BankProblem::getDifficulty() {return difficulty;}
+std::string BankProblem::getQuestion() const {return question;}
+std::string BankProblem::getAnswer() const {return answer;}
+std::string BankProblem::getTopic() const {return topic;}
+int BankProblem::getDifficulty() const {return difficulty;}
 
-BankProblem::BankProblem(std::string rawProblem) {
+BankProblem::BankProblem(const std::string& rawProblem) {
     std::smatch match;
     if (!std::regex_search(rawProblem, match, re) == true) {
         std::cerr << "Invalid problem: " << rawProblem;
@@ -35,7 +35,7 @@ BankProblem::BankProblem(std::string rawProblem) {
     topic = match.str(3);
     difficulty = std::stoi(match.str(4));
 }
-std::vector<BankProblem> BankProblem::problemList(std::string filename) {
+std::vector<BankProblem> BankProblem::problemList(const std::string& filename) {
     // Read problems from file
     std::ifstream file(filename);
     if (!file.is_open()) {
@@ -52,7 +52,7 @@ std::vector<BankProblem> BankProblem::problemList(std::string filename) {
 
     // Convert strings to Problems
     std::vector<BankProblem> problems = {};
-    for (std::string problemString : problemStrings) {
+    for (const std::string& problemString : problemStrings) {
         BankProblem problem(problemString);
         problems.push_back(problem);
     }

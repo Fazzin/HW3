@@ -40,7 +40,7 @@ std::string CONTENT_HEADER = "fancy_content_header.tex";
 // ****************************************************************************
 int main() {
     // Read in problem list and convert to Problem objects
-    std::vector<Problem> bank = Problem::problemList(BANK);
+    std::vector<BankProblem> bank = BankProblem::problemList(BANK);
 
     TestConstraints constraints{
         NUM_PROBLEMS,
@@ -50,15 +50,8 @@ int main() {
         MAX_DIFFICULTY
     };
 
-    // Open the file to write the test to
-    std::ofstream outputFile(FILENAME); 
-    if (!outputFile.is_open()) {
-        std::cerr << "Unable to open file." << std::endl;
-        return 1;
-    }
-
     // Generate the test problems
-    std::vector<Problem> test = testProblems(bank, constraints);
+    std::vector<BankProblem> test = TestProblems(bank, constraints);
 
     // Open the file to write the test to
     std::ofstream outputFile(FILENAME); 
@@ -84,7 +77,7 @@ int main() {
 
     // Write the problems to the file
     int problem_number = 1;
-    for (Problem problem : test) {
+    for (const BankProblem& problem : test) {
         if (problem_number % 2 == 1) {       // Start a new page before 
             outputFile << "\\pagebreak\n\n"; // each odd-numbered problem
         } else {                                 // Insert blank space before

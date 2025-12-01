@@ -1,7 +1,7 @@
 #ifndef TEST_CONSTRAINTS_H
 #define TEST_CONSTRAINTS_H
 
-struct TestConstaints {
+struct TestConstraints {
     int numProblems;
     int minTopicCount;
     int maxTopicCount;
